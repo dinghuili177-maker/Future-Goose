@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="未来鹅——面向在校大学生的 AI 职业成长陪伴产品 Demo" />
+  <title>未来鹅｜大学生职业成长 AI 陪伴体</title>
+  <style>
+    :root{
+      --bg:#f4f7f5;--panel:#ffffff;--ink:#17211d;--muted:#65716b;
+      --brand:#13a36f;--brand-dark:#0b7b53;--brand-soft:#dff6ec;
+      --gold:#f6b94a;--line:#e3e9e6;--danger:#d65b5b;--shadow:0 16px 45px rgba(20,56,42,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+    .sidebar{position:sticky;top:0;height:100vh;background:#10261e;color:#fff;padding:28px 20px;display:flex;flex-direction:column;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;margin-bottom:34px}
+    .brand-bird{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#23c989,#0b8d5f);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    .brand small{display:block;font-size:11px;font-weight:500;color:#9fc3b4;letter-spacing:.8px;margin-top:2px}
+    .nav{display:grid;gap:8px}
+    .nav button{border:0;background:transparent;color:#b9cec5;text-align:left;border-radius:14px;padding:13px 14px;display:flex;gap:11px;align-items:center;transition:.2s}
+    .nav button:hover,.nav button.active{background:rgba(255,255,255,.10);color:#fff}
+    .nav .ico{width:22px;text-align:center}
+    .side-note{margin-top:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);padding:16px;border-radius:18px;color:#bfd2ca;font-size:13px;line-height:1.65}
+    .side-note strong{display:block;color:#fff;margin-bottom:4px}
+    .main{min-width:0;padding:28px 34px 52px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .hello h1{font-size:26px;margin:0 0 5px}.hello p{margin:0;color:var(--muted)}
+    .profile-pill{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);padding:8px 12px 8px 8px;border-radius:999px;box-shadow:0 6px 20px rgba(20,56,42,.05)}
+    .avatar{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-weight:800;color:var(--brand-dark)}
+    .view{display:none}.view.active{display:block;animation:fade .22s ease}
+    @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .hero{background:linear-gradient(120deg,#10261e 0%,#14573f 65%,#138660 100%);border-radius:28px;padding:34px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;width:260px;height:260px;border:46px solid rgba(255,255,255,.08);border-radius:50%;right:-70px;top:-100px}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center;position:relative;z-index:1}
+    .tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:rgba(255,255,255,.12);padding:7px 12px;font-size:13px;color:#d6f3e8}
+    .hero h2{font-size:34px;line-height:1.25;margin:18px 0 12px;max-width:680px}
+    .hero p{color:#c5dfd5;line-height:1.8;margin:0 0 24px;max-width:670px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:#fff;color:#0b6e4c}.btn-brand{background:var(--brand);color:#fff}.btn-soft{background:var(--brand-soft);color:var(--brand-dark)}.btn-ghost{background:transparent;color:inherit;border:1px solid var(--line)}
+    .hero-score{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px;backdrop-filter:blur(8px)}
+    .score-ring{width:124px;height:124px;margin:0 auto 16px;border-radius:50%;background:conic-gradient(#58e5ad 0 68%,rgba(255,255,255,.15) 68%);display:grid;place-items:center;position:relative}
+    .score-ring:before{content:"";position:absolute;inset:11px;background:#174e3b;border-radius:50%}
+    .score-ring span{position:relative;font-size:29px;font-weight:800}.score-ring small{display:block;font-size:11px;color:#c9e1d8;font-weight:500}
+    .hero-score p{font-size:13px;line-height:1.5;margin:0;text-align:center}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 10px 28px rgba(22,50,39,.05)}
+    .card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.card-title h3{font-size:17px;margin:0}.card-title a,.link{font-size:13px;color:var(--brand-dark);text-decoration:none;font-weight:700}
+    .metric{display:flex;gap:13px;align-items:center}.metric-ico{width:44px;height:44px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;font-size:20px}.metric strong{display:block;font-size:24px}.metric span{font-size:13px;color:var(--muted)}
+    .today-list{display:grid;gap:12px}
+    .task{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:#fbfcfb}
+    .task input{margin-top:3px;accent-color:var(--brand);width:18px;height:18px}.task strong{display:block;font-size:14px;margin-bottom:3px}.task span{font-size:12px;color:var(--muted)}
+    .progress{height:9px;background:#edf1ef;border-radius:999px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#57d6a5);border-radius:999px;width:36%;transition:.3s}
+    .section-head{margin:6px 0 20px}.section-head h2{font-size:27px;margin:0 0 7px}.section-head p{margin:0;color:var(--muted);line-height:1.65}
+    .phase-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.phase-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:var(--muted)}.phase-tab.active{background:#10261e;color:#fff;border-color:#10261e}
+    .phase-board{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+    .phase-big{background:linear-gradient(140deg,#e5f8f0,#f8fbf9);border:1px solid #cfe9de;border-radius:24px;padding:25px}
+    .phase-no{font-size:12px;font-weight:800;color:var(--brand-dark);letter-spacing:1px}.phase-big h3{font-size:25px;margin:10px 0}.phase-big p{color:var(--muted);line-height:1.75}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:12px}
+    .roadmap{display:grid;gap:10px}.road-item{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:flex-start;padding:13px;border-radius:15px;border:1px solid var(--line)}.road-num{width:32px;height:32px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand-dark);font-weight:800}.road-item strong{display:block;margin-bottom:4px}.road-item p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+    .coach-layout{display:grid;grid-template-columns:320px 1fr;gap:18px;height:680px}
+    .profile-form{overflow:auto}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcfb;outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand)}
+    .chat{padding:0;display:flex;flex-direction:column;overflow:hidden}.chat-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.online{font-size:12px;color:var(--brand-dark)}.chat-body{flex:1;overflow:auto;padding:20px;background:linear-gradient(#fff,#f8fbf9);display:flex;flex-direction:column;gap:13px}.bubble{max-width:78%;padding:13px 15px;border-radius:17px;line-height:1.65;font-size:14px;white-space:pre-wrap}.bubble.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:5px}.bubble.user{align-self:flex-end;background:#173e30;color:#fff;border-top-right-radius:5px}.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:12px;color:var(--muted)}.chat-input{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px}.chat-input input{flex:1;border:1px solid var(--line);border-radius:13px;padding:11px 13px;outline:none}.chat-input button{border:0;border-radius:13px;background:var(--brand);color:#fff;padding:0 17px;font-weight:800}
+    .radar{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.role-list{display:grid;gap:12px}.role{border:1px solid var(--line);border-radius:17px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px}.role h4{margin:0 0 5px}.role p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.match{font-size:22px;font-weight:800;color:var(--brand-dark)}.match small{font-size:11px;display:block;color:var(--muted);text-align:right}.bar-chart{display:grid;gap:16px}.bar-row{font-size:13px}.bar-label{display:flex;justify-content:space-between;margin-bottom:6px}.bar{height:10px;background:#edf1ef;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.resource{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff}.resource .r-ico{font-size:25px}.resource h4{margin:12px 0 7px}.resource p{font-size:13px;color:var(--muted);line-height:1.6}.resource a{display:inline-block;margin-top:8px;color:var(--brand-dark);font-size:13px;font-weight:800;text-decoration:none}
+    .notice{background:#fff8e8;border:1px solid #f5dfa9;padding:14px 16px;border-radius:15px;color:#775d25;font-size:13px;line-height:1.6;margin-bottom:18px}
+    .modal{position:fixed;inset:0;background:rgba(4,20,13,.66);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal.show{display:flex}.modal-box{width:min(660px,100%);background:#fff;border-radius:26px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.28)}.modal-box h2{margin:0 0 8px}.modal-box>p{color:var(--muted);margin:0 0 22px}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    .mobile-nav{display:none}
+    .toast{position:fixed;right:25px;bottom:25px;background:#10261e;color:white;padding:13px 17px;border-radius:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:120}.toast.show{opacity:1;transform:none}
+    @media(max-width:1050px){.app{grid-template-columns:82px 1fr}.sidebar{padding:24px 12px}.brand{justify-content:center}.brand>div:last-child,.nav button span:last-child,.side-note{display:none}.nav button{justify-content:center}.hero-grid,.phase-board,.radar{grid-template-columns:1fr}.coach-layout{grid-template-columns:290px 1fr}.grid-3,.resource-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:18px 15px 90px}.topbar{align-items:flex-start}.profile-pill>div:last-child{display:none}.hero{padding:24px}.hero h2{font-size:28px}.hero-grid{grid-template-columns:1fr}.hero-score{display:none}.grid-3,.grid-2,.resource-grid,.coach-layout,.modal-grid{grid-template-columns:1fr}.coach-layout{height:auto}.profile-form{overflow:visible}.chat{height:620px}.mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:50;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;place-items:center}.mobile-nav button b{font-size:19px}.mobile-nav button.active{color:var(--brand-dark)}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-bird">🐧</div><div>未来鹅<small>FUTURE GOOSE</small></div></div>
+    <nav class="nav" aria-label="主导航">
+      <button class="active" data-view="home"><span class="ico">⌂</span><span>今日成长</span></button>
+      <button data-view="map"><span class="ico">◇</span><span>成长地图</span></button>
+      <button data-view="coach"><span class="ico">✦</span><span>AI 陪伴室</span></button>
+      <button data-view="radar"><span class="ico">⌁</span><span>岗位雷达</span></button>
+      <button data-view="tencent"><span class="ico">◉</span><span>走近鹅厂</span></button>
+    </nav>
+    <div class="side-note"><strong>不是催你投简历</strong>未来鹅更关心：你是否比昨天更了解自己，也更接近想去的方向。</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="hello"><h1 id="greeting">晚上好，同学 👋</h1><p id="subGreeting">今天也向未来靠近一点。</p></div>
+      <button class="profile-pill" id="openProfile"><span class="avatar" id="avatar">V</span><span><strong id="topName">体验用户</strong><small style="display:block;color:var(--muted)" id="topStage">大三 · 探索实习</small></span></button>
+    </header>
+
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="tag">✦ 你的 AI 成长搭子已上线</span>
+            <h2 id="heroTitle">先别急着确定一生的答案，先完成下一步。</h2>
+            <p id="heroCopy">基于你的年级、专业、兴趣与经历，未来鹅已生成本周成长路线。每个任务控制在 15–40 分钟，让职业探索真正开始发生。</p>
+            <div class="actions"><button class="btn btn-primary" data-go="coach">生成我的成长方案</button><button class="btn" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18)" data-go="map">查看四年成长地图</button></div>
+          </div>
+          <div class="hero-score"><div class="score-ring" id="scoreRing"><span><b id="scoreNum">68</b><small>成长准备度</small></span></div><p id="scoreTip">方向感不错，但行业认知与项目证据还可以继续积累。</p></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><div class="metric"><div class="metric-ico">🧭</div><div><strong id="weekCount">3</strong><span>本周成长任务</span></div></div></div>
+        <div class="card"><div class="metric"><div class="metric-ico">🔥</div><div><strong id="streak">6 天</strong><span>连续成长记录</span></div></div></div>
+        <div class="card"><div class="metric"><div class="metric-ico">🌱</div><div><strong id="growthValue">+12%</strong><span>本月准备度变化</span></div></div></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <div class="card-title"><h3>今天做什么</h3><a href="#" data-go="map">完整路线 →</a></div>
+          <div class="today-list" id="todayTasks"></div>
+          <div style="margin-top:16px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px"><span>本周完成度</span><span id="progressText">0 / 3</span></div><div class="progress"><i id="progressBar"></i></div></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>AI 今日观察</h3><span class="tag" style="background:var(--brand-soft);color:var(--brand-dark)">基于成长档案</span></div>
+          <div id="dailyInsight" style="font-size:14px;line-height:1.85;color:#425049"></div>
+          <button class="btn btn-soft" style="margin-top:17px" data-go="coach">和未来鹅聊聊 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="view">
+      <div class="section-head"><h2>大学四年成长地图</h2><p>不同年级不需要做同一件事。未来鹅把模糊焦虑拆成当前阶段最值得完成的动作。</p></div>
+      <div class="phase-tabs" id="phaseTabs"></div>
+      <div class="phase-board">
+        <div class="phase-big" id="phaseSummary"></div>
+        <div class="card"><div class="card-title"><h3>阶段路线</h3><span style="font-size:12px;color:var(--muted)">可逐步打卡</span></div><div class="roadmap" id="roadmap"></div></div>
+      </div>
+      <div class="grid-3" style="margin-top:18px" id="stageMetrics"></div>
+    </section>
+
+    <section id="coach" class="view">
+      <div class="section-head"><h2>AI 成长陪伴室</h2><p>不是只给“标准答案”，而是结合你的阶段与真实经历，给出可以马上执行的下一步。</p></div>
+      <div class="coach-layout">
+        <div class="card profile-form">
+          <div class="card-title"><h3>我的成长档案</h3><span style="font-size:12px;color:var(--muted)">自动保存</span></div>
+          <div class="field"><label>年级</label><select id="grade"><option>大一</option><option>大二</option><option selected>大三</option><option>大四/研究生</option></select></div>
+          <div class="field"><label>专业</label><input id="major" value="金融学" placeholder="如：计算机科学" /></div>
+          <div class="field"><label>感兴趣方向</label><select id="interest"><option>产品</option><option>技术 / AI</option><option selected>商业分析 / 运营</option><option>设计</option><option>市场 / 内容</option><option>金融 / 职能</option></select></div>
+          <div class="field"><label>目前最困扰我的事</label><textarea id="challenge">不知道自己适合什么岗位，也缺少一段有说服力的项目经历。</textarea></div>
+          <div class="field"><label>每周可投入时间</label><select id="hours"><option>2 小时以内</option><option selected>3–5 小时</option><option>6–8 小时</option><option>8 小时以上</option></select></div>
+          <button class="btn btn-brand" id="generatePlan" style="width:100%">生成个性化 30 天方案</button>
+          <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:0">Demo 默认在浏览器本地生成建议，不上传简历或个人信息。生产版可接入腾讯混元与经过审核的招聘知识库。</p>
+        </div>
+        <div class="card chat">
+          <div class="chat-head"><div><strong>未来鹅 AI</strong><div class="online">● 在线 · 懂你的阶段</div></div><span>🐧</span></div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="quick"><button data-q="我不知道自己适合什么岗位">帮我找方向</button><button data-q="给我一个30天成长计划">制定30天计划</button><button data-q="我没有实习经历怎么办">没有实习怎么办</button><button data-q="如何准备腾讯产品岗位">了解鹅厂岗位</button></div>
+          <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="说说你最近的职业困惑……" autocomplete="off" /><button>发送</button></form>
+        </div>
+      </div>
+    </section>
+
+    <section id="radar" class="view">
+      <div class="section-head"><h2>岗位方向雷达</h2><p>不把一次测试当结论，而是综合专业、兴趣、经历和行为证据，给出值得优先验证的方向。</p></div>
+      <div class="notice">匹配度代表“建议探索优先级”，不是录用概率。真实选择还需要通过课程、项目、实习和访谈持续验证。</div>
+      <div class="radar">
+        <div class="card"><div class="card-title"><h3>优先探索方向</h3><span class="tag" style="background:var(--brand-soft);color:var(--brand-dark)">动态匹配</span></div><div class="role-list" id="roleList"></div></div>
+        <div class="card"><div class="card-title"><h3>你的能力证据</h3><a href="#" data-go="coach">更新档案</a></div><div class="bar-chart" id="abilityBars"></div><div style="margin-top:20px;padding:15px;border-radius:16px;background:#f5f8f6;font-size:13px;line-height:1.7;color:var(--muted)" id="evidenceTip"></div></div>
+      </div>
+    </section>
+
+    <section id="tencent" class="view">
+      <div class="section-head"><h2>走近鹅厂</h2><p>把企业介绍从单向宣传变成与学生成长阶段相关的认知资源：先理解业务和岗位，再决定是否适合。</p></div>
+      <div class="resource-grid">
+        <div class="resource"><div class="r-ico">🧩</div><h4>岗位族探索</h4><p>从技术、产品、设计、内容、销售服务与职能等方向，理解真实岗位需要解决的问题。</p><a href="https://careers.tencent.com/search.html" target="_blank" rel="noopener">查看腾讯招聘官网 ↗</a></div>
+        <div class="resource"><div class="r-ico">🛰️</div><h4>事业群与业务地图</h4><p>先弄懂微信、互动娱乐、云与智慧产业等业务场景，再判断岗位兴趣，而不是只看公司名称。</p><a href="https://www.tencent.com/zh-cn/business.html" target="_blank" rel="noopener">了解腾讯业务 ↗</a></div>
+        <div class="resource"><div class="r-ico">🌱</div><h4>新人培养机制</h4><p>认识新人培训、专业族课程、导师与成长地图等培养方式，建立对入职后成长的完整预期。</p><a href="https://www.tencent.com/zh-cn/esg.html" target="_blank" rel="noopener">查看 ESG 与人才培养 ↗</a></div>
+      </div>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card"><div class="card-title"><h3>鹅厂岗位拆解练习</h3><span style="font-size:12px;color:var(--muted)">20 分钟</span></div><ol style="padding-left:20px;line-height:2;color:#46534d;font-size:14px"><li>选择一个感兴趣的岗位族，而不是只收藏职位名称。</li><li>提取岗位中的三个高频动作词，如分析、设计、协同、开发。</li><li>为每个动作词写出一条自己的经历证据。</li><li>没有证据的能力，转化为未来两周的小项目任务。</li></ol><button class="btn btn-soft" data-go="coach">让 AI 帮我拆岗位</button></div>
+        <div class="card"><div class="card-title"><h3>雇主品牌连接点</h3><span class="tag" style="background:#fff3d8;color:#89631e">成长优先</span></div><p style="font-size:14px;line-height:1.85;color:#46534d">未来鹅不在每次回答中“硬推”腾讯，而是在学生产生具体需要时提供相关资源：大一了解互联网业务，大二验证岗位方向，大三连接实习与项目，大四进入正式求职支持。学生先获得真实帮助，企业再建立长期信任。</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-view="home"><b>⌂</b>今日</button><button data-view="map"><b>◇</b>地图</button><button data-view="coach"><b>✦</b>AI</button><button data-view="radar"><b>⌁</b>雷达</button><button data-view="tencent"><b>◉</b>鹅厂</button>
+</nav>
+
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-box"><h2 id="profileTitle">先认识一下你</h2><p>用 30 秒建立成长档案，后续建议会随你的阶段变化。</p>
+    <div class="modal-grid"><div class="field"><label>怎么称呼你</label><input id="nameInput" value="体验用户" /></div><div class="field"><label>当前年级</label><select id="gradeInput"><option>大一</option><option>大二</option><option selected>大三</option><option>大四/研究生</option></select></div><div class="field"><label>专业</label><input id="majorInput" value="金融学" /></div><div class="field"><label>兴趣方向</label><select id="interestInput"><option>产品</option><option>技术 / AI</option><option selected>商业分析 / 运营</option><option>设计</option><option>市场 / 内容</option><option>金融 / 职能</option></select></div></div>
+    <div class="modal-actions"><button class="btn btn-ghost" id="closeProfile">取消</button><button class="btn btn-brand" id="saveProfile">保存并生成路线</button></div>
+  </div>
+</div>
+<div class="toast" id="toast">成长档案已更新</div>
+
+<script>
+const state = JSON.parse(localStorage.getItem('futureGooseState') || 'null') || {
+  name:'体验用户',grade:'大三',major:'金融学',interest:'商业分析 / 运营',challenge:'不知道自己适合什么岗位，也缺少一段有说服力的项目经历。',hours:'3–5 小时',done:[],streak:6
+};
+const domIds = ['grade','major','interest','challenge','hours','nameInput','gradeInput','majorInput','interestInput','chatBody','chatForm','chatInput','generatePlan','roleList','abilityBars','evidenceTip','openProfile','profileModal','closeProfile','saveProfile'];
+const dom = Object.fromEntries(domIds.map(id => [id, document.getElementById(id)]));
+const {grade,major,interest,challenge,hours,nameInput,gradeInput,majorInput,interestInput,chatBody,chatForm,chatInput,generatePlan,roleList,abilityBars,evidenceTip,openProfile,profileModal,closeProfile,saveProfile} = dom;
+const phases = {
+ '大一':{title:'打开视野，不急着定方向',desc:'这一阶段最重要的不是决定最终职业，而是建立对行业、岗位和自己的基础认知。',tags:['行业启蒙','自我探索','校园体验'],steps:[['认识互联网业务','每周拆解一个常用产品：用户是谁、解决什么问题、如何创造价值。'],['完成兴趣与优势访谈','采访三位同学或学长，记录别人眼中的你的优势。'],['参加一次真实协作','社团、志愿活动或课程项目均可，重点观察自己喜欢承担什么角色。'],['建立成长档案','用具体事件记录兴趣与能力证据，而不是只写“我擅长沟通”。']],metrics:[['探索任务','12 个'],['访谈建议','3 人'],['阶段成果','方向假设']]},
+ '大二':{title:'连接专业，验证岗位假设',desc:'把“专业能做什么”转化为可验证的岗位方向，通过小项目和信息访谈减少想象偏差。',tags:['专业连接','技能试学','方向验证'],steps:[['建立岗位候选池','选择 2–3 个方向，比较工作内容、能力要求与成长路径。'],['完成一个微型项目','用 2–4 周做可展示成果，如用户研究、数据分析或产品原型。'],['开展从业者访谈','重点询问真实的一天、困难、评价标准与新人误区。'],['做第一次能力盘点','区分“听过”“会做”和“能用成果证明”。']],metrics:[['候选方向','3 个'],['微型项目','1 个'],['阶段成果','能力证据']]},
+ '大三':{title:'用实习与项目验证适配度',desc:'进入真实任务场景，形成可呈现的项目证据，同时理解目标岗位和企业的评价方式。',tags:['实习探索','项目作品','岗位拆解'],steps:[['拆解目标岗位','从岗位描述提取核心任务、工具与软技能，建立证据清单。'],['补齐一个关键缺口','选择最影响匹配度的一项能力，完成课程与实战输出。'],['形成 STAR 项目故事','每段经历都写清情境、任务、行动、结果和复盘。'],['进行两轮模拟面试','第一轮找表达问题，第二轮验证修改是否有效。']],metrics:[['岗位拆解','5 个'],['项目故事','3 段'],['阶段成果','实习准备']]},
+ '大四/研究生':{title:'聚焦求职，提高命中率',desc:'围绕明确岗位优化材料、训练表达、管理投递节奏，同时保留情绪支持与复盘机制。',tags:['精准投递','面试训练','求职复盘'],steps:[['建立岗位优先级','按兴趣、能力匹配、成长空间分为冲刺、匹配和保底。'],['一岗一版简历','针对岗位关键词调整证据顺序，避免泛化描述。'],['建立面试题库','整理岗位题、行为题和项目深挖题，并记录每次反馈。'],['每周求职复盘','分析投递—笔试—面试转化率，只调整可控动作。']],metrics:[['目标岗位','10 个'],['模拟面试','4 次'],['阶段成果','Offer 路径']]}
+};
+const taskBank = {
+ '大一':[['拆解一个常用 App','写出用户、痛点与核心功能','20 分钟'],['完成优势回忆练习','记录三件做得投入的小事','15 分钟'],['预约一次学长访谈','准备 5 个具体问题','20 分钟']],
+ '大二':[['对比三个岗位方向','关注日常工作而非岗位名称','30 分钟'],['搭建微型项目框架','明确问题、方法与产出','35 分钟'],['学习一项岗位工具','完成一个可展示练习','40 分钟']],
+ '大三':[['拆解一条目标岗位 JD','提取任务、工具和能力词','25 分钟'],['补写一段 STAR 经历','用数字和结果替代形容词','30 分钟'],['联系一位从业者','验证岗位真实工作内容','20 分钟']],
+ '大四/研究生':[['完成一岗一版简历','调整证据顺序与关键词','40 分钟'],['模拟回答项目深挖题','录音并检查逻辑与证据','30 分钟'],['更新求职转化表','找出本周最大卡点','15 分钟']]
+};
+const roleSets={
+ '产品':[['产品经理',88,'需求洞察、逻辑表达与协同推进'],['用户研究',81,'访谈、归纳与用户理解'],['项目管理',75,'规划、沟通与风险控制']],
+ '技术 / AI':[['AI/算法应用',87,'编程、模型理解与实验能力'],['后台开发',80,'工程基础、系统思维与稳定性'],['数据工程',76,'数据处理、架构与质量意识']],
+ '商业分析 / 运营':[['商业分析',89,'数据分析、业务判断与结构化表达'],['产品运营',84,'用户理解、策略执行与复盘'],['战略/经营分析',78,'研究、财务与跨团队协作']],
+ '设计':[['交互设计',88,'用户体验、原型与逻辑'],['视觉设计',82,'审美、信息表达与工具能力'],['游戏美术',72,'创作能力、技术协同与作品集']],
+ '市场 / 内容':[['内容策划',87,'选题、表达与用户洞察'],['品牌市场',82,'洞察、创意与整合传播'],['增长运营',79,'数据、实验与转化思维']],
+ '金融 / 职能':[['财经分析',86,'财务分析、业务理解与准确性'],['人力资源',80,'沟通、组织理解与项目执行'],['采购/行政管理',73,'流程、协同与风险意识']]
+};
+function save(){localStorage.setItem('futureGooseState',JSON.stringify(state))}
+function navTo(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='radar')renderRadar();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>navTo(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();navTo(b.dataset.go)}));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function stageLabel(g){return {'大一':'大一 · 认识世界','大二':'大二 · 验证方向','大三':'大三 · 探索实习','大四/研究生':'求职期 · 聚焦行动'}[g]}
+function renderHeader(){document.getElementById('topName').textContent=state.name;document.getElementById('avatar').textContent=(state.name||'同').slice(0,1).toUpperCase();document.getElementById('topStage').textContent=stageLabel(state.grade);document.getElementById('greeting').textContent=`${new Date().getHours()<12?'早上好':new Date().getHours()<18?'下午好':'晚上好'}，${state.name} 👋`;}
+function renderHome(){const tasks=taskBank[state.grade];const wrap=document.getElementById('todayTasks');wrap.innerHTML='';tasks.forEach((t,i)=>{const key=state.grade+i;const div=document.createElement('label');div.className='task';div.innerHTML=`<input type="checkbox" ${state.done.includes(key)?'checked':''}><span><strong>${t[0]}</strong><span>${t[1]} · ${t[2]}</span></span>`;div.querySelector('input').addEventListener('change',e=>{if(e.target.checked&&!state.done.includes(key))state.done.push(key);if(!e.target.checked)state.done=state.done.filter(x=>x!==key);save();renderHome();});wrap.appendChild(div)});const count=tasks.filter((_,i)=>state.done.includes(state.grade+i)).length;document.getElementById('progressText').textContent=`${count} / ${tasks.length}`;document.getElementById('progressBar').style.width=`${count/tasks.length*100}%`;const base={'大一':42,'大二':55,'大三':68,'大四/研究生':76}[state.grade]+count*4;document.getElementById('scoreNum').textContent=Math.min(base,92);document.getElementById('scoreRing').style.background=`conic-gradient(#58e5ad 0 ${Math.min(base,92)}%,rgba(255,255,255,.15) ${Math.min(base,92)}%)`;document.getElementById('dailyInsight').innerHTML=`你目前处于<strong>${state.grade}</strong>阶段，并对<strong>${state.interest}</strong>更感兴趣。与其同时补很多能力，本周更值得先完成“${tasks[0][0]}”，用一个真实动作验证方向。<br><br>你提到的困扰是：“${state.challenge}” 未来鹅会优先把它拆成可完成的小任务，而不是只给泛泛建议。`;}
+function renderMap(grade=state.grade){document.getElementById('phaseTabs').innerHTML=Object.keys(phases).map(g=>`<button class="phase-tab ${g===grade?'active':''}" data-grade="${g}">${g}</button>`).join('');document.querySelectorAll('.phase-tab').forEach(b=>b.onclick=()=>renderMap(b.dataset.grade));const p=phases[grade];document.getElementById('phaseSummary').innerHTML=`<div class="phase-no">STAGE · ${grade}</div><h3>${p.title}</h3><p>${p.desc}</p><div class="chips">${p.tags.map(x=>`<span class="chip">${x}</span>`).join('')}</div><button class="btn btn-brand" data-go2="coach">生成我的阶段方案</button>`;document.querySelector('[data-go2]').onclick=()=>navTo('coach');document.getElementById('roadmap').innerHTML=p.steps.map((s,i)=>`<div class="road-item"><div class="road-num">${i+1}</div><div><strong>${s[0]}</strong><p>${s[1]}</p></div></div>`).join('');document.getElementById('stageMetrics').innerHTML=p.metrics.map((m,i)=>`<div class="card"><div class="metric"><div class="metric-ico">${['✓','◫','★'][i]}</div><div><strong style="font-size:20px">${m[1]}</strong><span>${m[0]}</span></div></div></div>`).join('')}
+function syncForms(){grade.value=state.grade;major.value=state.major;interest.value=state.interest;challenge.value=state.challenge;hours.value=state.hours;nameInput.value=state.name;gradeInput.value=state.grade;majorInput.value=state.major;interestInput.value=state.interest;}
+function addBubble(text,type='ai'){const b=document.createElement('div');b.className=`bubble ${type}`;b.textContent=text;chatBody.appendChild(b);chatBody.scrollTop=chatBody.scrollHeight;}
+function aiReply(q){const t=q.toLowerCase();const p=phases[state.grade];if(t.includes('30')||t.includes('计划'))return `我按“${state.grade} + ${state.interest} + 每周${state.hours}”给你一版 30 天路线：\n\n第 1 周：拆解 3 个相关岗位，列出高频任务与能力词。\n第 2 周：选一个关键能力，完成一个 2–3 小时的小项目。\n第 3 周：把项目写成 STAR 故事，并请同学从“是否具体”角度反馈。\n第 4 周：进行一次岗位访谈或模拟面试，复盘后更新方向。\n\n本周先做第一步：${taskBank[state.grade][0][0]}。完成后再决定是否继续，而不是一次规划四年。`;
+if(t.includes('适合')||t.includes('方向'))return `先不急着给你贴标签。基于你学习${state.major}、对${state.interest}感兴趣，我建议优先验证：${roleSets[state.interest].slice(0,2).map(r=>r[0]).join('、')}。\n\n验证方法：分别找一条真实岗位描述，圈出你“愿意长期做”的任务；再用一个两小时微型项目测试。做完后，我们再比较投入感、成果质量和继续学习意愿。`;
+if(t.includes('没有实习')||t.includes('没实习'))return `没有实习不等于没有证据。你可以先补三类替代证据：\n1. 课程项目：突出你解决的问题和结果；\n2. 自主项目：用真实数据、用户或业务情境完成作品；\n3. 校园经历：提炼协作、分析、执行或影响他人的行动。\n\n对${state.interest}方向，最值得先做的是一个可展示的小项目，而不是继续堆泛化课程。`;
+if(t.includes('腾讯')||t.includes('鹅厂'))return `准备腾讯相关岗位时，建议先从“岗位族—业务场景—能力证据”三层理解，而不是背公司介绍。\n\n以${state.interest}为例：先在腾讯招聘官网选择对应岗位族，提取 3 个高频任务；再选择一个腾讯业务场景，说明你理解的用户与问题；最后为每项要求准备自己的项目证据。官网信息会变化，正式投递前应以腾讯招聘页面为准。`;
+if(t.includes('焦虑')||t.includes('迷茫'))return `你不需要现在就确定唯一答案。迷茫通常来自“信息太多、验证太少”。我们把问题缩小：未来 7 天只验证一个方向，完成一个任务，并记录“我是否投入、是否做得好、是否愿意继续”。职业方向是通过证据逐渐收敛的。`;
+return `我听到你的核心问题是：“${q}”。结合你现在的${state.grade}阶段，建议先遵循一个原则：${p.title}。\n\n下一步可以这样做：① 把问题缩小到一个具体岗位或能力；② 用 30 分钟完成一次岗位拆解；③ 找到一条自己的经历证据；④ 没有证据的部分，转化为本周小项目。你也可以继续告诉我目标岗位，我会帮你拆得更具体。`;}
+function initChat(){chatBody.innerHTML='';addBubble(`你好，${state.name}。我是未来鹅。\n\n我不会催你立刻选定职业，而会陪你把“我不知道怎么办”拆成下一步。你目前是${state.grade}，对${state.interest}感兴趣。最近最想先解决哪个问题？`)}
+chatForm.addEventListener('submit',e=>{e.preventDefault();const q=chatInput.value.trim();if(!q)return;addBubble(q,'user');chatInput.value='';setTimeout(()=>addBubble(aiReply(q)),260)});document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{chatInput.value=b.dataset.q;chatForm.requestSubmit()});
+generatePlan.onclick=()=>{Object.assign(state,{grade:grade.value,major:major.value.trim()||'未填写',interest:interest.value,challenge:challenge.value.trim()||'希望更清楚未来方向',hours:hours.value});save();renderAll();navTo('coach');addBubble(aiReply('给我一个30天成长计划'));showToast('已生成个性化 30 天路线')};
+function renderRadar(){const roles=roleSets[state.interest];roleList.innerHTML=roles.map((r,i)=>`<div class="role"><div><h4>${r[0]}</h4><p>${r[2]}</p></div><div class="match">${r[1]-(state.grade==='大一'?8:state.grade==='大二'?4:0)}%<small>探索优先级</small></div></div>`).join('');const abilities=[['结构化分析',82],['用户 / 业务理解',74],['表达与协同',69],['项目成果证据',state.grade==='大三'?55:state.grade==='大四/研究生'?72:42]];abilityBars.innerHTML=abilities.map(a=>`<div class="bar-row"><div class="bar-label"><span>${a[0]}</span><b>${a[1]}</b></div><div class="bar"><i style="width:${a[1]}%"></i></div></div>`).join('');evidenceTip.innerHTML=`当前最需要补强的是<strong>项目成果证据</strong>。建议围绕“${roles[0][0]}”完成一个可展示的小项目，并保留过程、数据、你的具体行动和复盘。`}
+openProfile.onclick=()=>profileModal.classList.add('show');closeProfile.onclick=()=>profileModal.classList.remove('show');profileModal.addEventListener('click',e=>{if(e.target===profileModal)profileModal.classList.remove('show')});saveProfile.onclick=()=>{Object.assign(state,{name:nameInput.value.trim()||'同学',grade:gradeInput.value,major:majorInput.value.trim()||'未填写',interest:interestInput.value});save();profileModal.classList.remove('show');renderAll();showToast('成长档案已更新')};
+function renderAll(){renderHeader();syncForms();renderHome();renderMap(state.grade);renderRadar();initChat();}
+renderAll();
+</script>
+</body>
+</html>
